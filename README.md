@@ -10,13 +10,14 @@
 | 영역 | 프로젝트에서 활용한 역량 |
 | --- | --- |
 | **데이터 전처리** | 비정형 텍스트 구조화, 계량 단위 표준화, 기업 메타데이터 통합·파생변수 생성 |
-| **자연어 처리** | 문장 임베딩과 코사인 유사도 임계값을 활용한 재료명 매핑 |
+| **자연어 처리** | KcELECTRA 도메인 적응·LoRA 속성 감성 분류, BERTopic 원인 군집화, 문장 임베딩 기반 재료명 매핑 |
 | **그래프 기반 분석** | 기업 지식 그래프 설계, TF-IDF 유사성 엣지를 활용한 GNN 임베딩 보강 |
 | **공간 데이터 분석** | 주소 좌표 변환, H3 격자 집계, 최근접 시설 거리 계산, Folium 지도 시각화 |
 | **머신러닝** | 결측치 대체·클래스 불균형 처리, 질병별 분류 모델 비교·튜닝, AUC·F2 평가 |
-| **시계열·리스크 모델링** | 환경 데이터 통합, 슬라이딩 윈도우 특징, LightGBM 사전경보, 지수 기반 보험료 산정 |
+| **시계열·예측 모델링** | 다중 기상예보 누수 방지·이질 모델 앙상블, 주가·야간선물 연동 수요 예측, 슬라이딩 윈도우 사전경보·보험료 산정 |
+| **최적화·운영 시스템** | 동적계획법 생산 배치·JIT 원재료 발주 운영, Cloudflare Workers·Supabase 공용 대시보드 및 분석 워커 구축 |
 | **영상 데이터 분석** | YOLO 기반 관절 키포인트 추출, 작업자 동작 분석 |
-| **협업과 전달** | 기업 담당자 미팅, 팀 활동 조율, 분석 결과의 현장 활용 |
+| **협업과 전달** | 기업 담당자 미팅·요구사항 조율, 팀장 총괄, 운영 매뉴얼 작성 및 기업 인계 |
 
 **부산대학교** · 경영학 전공 · 핀테크융합 복수전공 · 산업공학 부전공
 
@@ -36,6 +37,9 @@ E-mail: sdg1225@pusan.ac.kr
 
 | 프로젝트 | 해결한 문제 | 나의 역할 | 결과물 |
 | --- | --- | --- | --- |
+| **[IOG R2602C — 수요 예측 기반 생산·발주 운영](projects/iog-production-ordering.md)** | 7일 생산 확정과 8일 원재료 납기 간극을 해결하는 실전 생산·발주 운영 | **팀원** · 주가예측 알고리즘(`Ridge504`+야간선물) · `weekly`·`daily` 주기 설계 및 34일 실전 운영 | **71팀 중 5위** · 최종 잔액 3억 9,660만 원 · 마지막 7일 +1억 110만 원 |
+| **[비비수산 AI 리뷰 분석 및 공용 대시보드 운영·인계](projects/bibi-review-analytics.md)** | 67만여 건 리뷰의 속성별 불만 원인 분석과 사내 공용 운영·자동 검수 체계 구축 | **팀장** · 기업 조율 · 공용 대시보드·회사 호스팅 전환 · 분석 PC 워커·자동 검수·기업 인계 | 539개 상품 · 674,394건 분석 · 부정 F1 78.3% · Cloudflare Workers/Supabase 운영 인계 |
+| **[2026 POSTECH OIBC — 태양광 발전소 집합화 및 발전량 예측](projects/oibc-solar-forecasting.md)** | `D-1 17:00` 제약 하 253개 발전소 집합화 및 익일 시간별 발전량 정산 최적화 | **팀원** · 다중 기상예보 통합·발표시각 마스킹 · 이질 모델 앙상블·후처리 및 제출 검증 | **최우수상 (대학원생 포함 부문)** · 검증 페널티 -34.7% · 정산금 6,480,479,575 |
 | **[AI 자세 추정 기반 표준작업지도서](projects/gomotec.md)** | 제조 작업 영상을 분석하고 작업 절차를 일관된 형식으로 전달 | **팀장** · 기업 미팅 및 팀 조율 · 현장 영상 수집 · YOLO 기반 작업 동작 분석 | 5개 공정 · 3개 언어를 지원하는 웹 작업지도서 |
 | **[SmartShield — 스마트팜 지수형 보험·사전경보](projects/smart-shield.md)** | 환경 스트레스의 정량화와 보험료 산정·사전경보 연결 | **팀원** · 1,247만 행 데이터 파이프라인 · 위험지수·보험료 산정 · LightGBM 모델 | **장려상** · 5개 작물 분석 · 파프리카 경보 F1 74%(보고서 기준) |
 | **[지식 그래프 기반 B2B 기업 매칭](projects/illunex-b2b-matching.md)** | 거래 이력이 없는 기업 DB에서 잠재적 공급–수요 관계 탐색 | **팀원** · 기업 메타데이터 통합 · KG 설계 · TF-IDF 유사성 엣지 구성 | HGT·GraphSAGE 기업 임베딩 · Qdrant·RAG 매칭 시스템 |
@@ -43,7 +47,37 @@ E-mail: sdg1225@pusan.ac.kr
 | **[부산 노인복지시설 입지 분석](projects/busan-elderly-facility.md)** | 고령 인구 수요와 시설·교통·의료 접근성, 부동산 비용을 함께 고려한 후보지 비교 | **개인 프로젝트** · 데이터 통합·좌표 변환 · 공간 분석 · 점수 설계·시각화 | H3 대표 격자 203개 · 이용형·주거형 입지 점수와 후보 지도 |
 | **[금융소외계층을 위한 맞춤형 보험 추천](projects/fintech-insurance-recommendation.md)** | 건강·생활정보를 활용한 질병 분류와 보험 상품 탐색 | **팀장** · 모델 개발 전반 · 전처리·변수 선택 · 모델 비교·튜닝·평가 | **우수상** · 고혈압 분류 AUC 0.8906 · 보험 탐색 프로토타입 |
 
-### 01 · AI 자세 추정 기반 표준작업지도서
+### 01 · IOG R2602C — 수요 예측 기반 생산·발주 운영
+
+**2026.09–2026.12 · IOG 2026 본선 (R2602C) · 팀원 · 71팀 중 5위**
+
+삼성전자 종가 연동 제품(P1)의 `Ridge504` 및 코스피200 야간선물 보정 예측 알고리즘(104주 MAPE 3.92%)을 개발하고, 7일 생산 확정과 8일 원재료 납기 간극을 해결하는 `weekly`·`daily` 분리 운영 체계를 설계해 34일간 실전 운영했습니다. 팀의 동적계획법(DP) 생산 배치, 20대 설비 `Iterated Greedy` 스케줄링, 종료 주 통합 최적화와 결합해 최종 잔액 3억 9,660만 원(71팀 중 5위)을 기록했습니다.
+
+`수요 예측` `생산·발주 운영` `JIT 발주` `최적화` `Private`
+
+[프로젝트 상세](projects/iog-production-ordering.md) · [팀 발표자료](projects/iog-production-ordering/team-presentation.pdf)
+
+### 02 · 비비수산 AI 리뷰 분석 및 공용 대시보드 운영·인계
+
+**2026.10–2026.11 · 비비수산 산학협력 프로젝트 · 팀장**
+
+539개 상품의 리뷰 674,394건을 대상으로 KcELECTRA 도메인 적응·Shared LoRA 기반 13개 속성 감성 분류(인간 샘플 부정 F1 78.3%, 속성-감성 쌍 F1 80.6%)와 BERTopic 원인 군집화를 구축했습니다. 팀장으로서 기업 조율을 맡고, 로컬 대시보드를 Cloudflare Workers·Supabase 기반 회사 자체 호스팅 공용 대시보드로 전환했으며, 88건 실무 보정 레이어, 유료 API 없는 Claude 구독 검수 파이프라인, Windows 분석 PC 워커, 자동화 테스트 54건과 인계 매뉴얼까지 완성해 전달했습니다.
+
+`KcELECTRA` `LoRA` `BERTopic` `Cloudflare Workers` `Supabase` `기업 인계`
+
+[프로젝트 상세](projects/bibi-review-analytics.md) · [GitHub](https://github.com/nneans/BiBi) · [운영·인계 PR #1](https://github.com/nneans/BiBi/pull/1)
+
+### 03 · 2026 POSTECH OIBC — 태양광 발전소 집합화 및 발전량 예측
+
+**2026.09–2026.11 · 2026 POSTECH OIBC AI & Data Science Challenge · 팀원 · 최우수상 (대학원생 포함 부문)**
+
+253개 태양광 발전소를 2개 그룹(`G1` 126개, `G2` 127개)으로 집합화하고, `D-1 17:00 KST` 마감·사전학습 모델 금지 규정 하에 다중 외부 기상예보(CAMS·기상청·GFS·GEFS·ECMWF)를 발표시각 마스킹으로 통합해 익일 시간별 발전량을 예측했습니다. FT 계열·strict 신경망·A-TCN·BiGRU 등 이질 모델 앙상블과 시간대별 블렌딩·공휴일 보정을 적용해 내부 1년 검증 페널티를 기준선 대비 34.7% 절감(`181.17M → 118.38M`)하고 최종 리더보드 정산금 `6,480,479,575`로 대학원생 포함 부문 최우수상을 수상했습니다.
+
+`시계열 예측` `다중 기상예보` `이질 모델 앙상블` `정산 최적화` `Private`
+
+[프로젝트 상세](projects/oibc-solar-forecasting.md) · [팀 발표자료](projects/oibc-solar-forecasting/team-presentation.pdf)
+
+### 04 · AI 자세 추정 기반 표준작업지도서
 
 **2026.05–2026.07 · 고모텍 청년 일경험 프로젝트 · 팀장**
 
@@ -53,7 +87,7 @@ E-mail: sdg1225@pusan.ac.kr
 
 [프로젝트 상세](projects/gomotec.md) · [팀 최종 결과보고서](projects/gomotec/team-palette-final-report.pdf) · [GitHub](https://github.com/nneans/gomotec) · [작업지도서 보기](https://gomotec.vercel.app/)
 
-### 02 · SmartShield — 스마트팜 지수형 보험·사전경보
+### 05 · SmartShield — 스마트팜 지수형 보험·사전경보
 
 **2026.04–2026.05 · 제4회 전국 대학(원)생 리스크관리 경진대회 · 팀원 · 장려상**
 
@@ -63,7 +97,7 @@ E-mail: sdg1225@pusan.ac.kr
 
 [프로젝트 상세](projects/smart-shield.md) · [팀 발표자료](projects/smart-shield/team-presentation.pdf) · [GitHub](https://github.com/snorlax914/smart-shield)
 
-### 03 · 지식 그래프 기반 B2B 기업 매칭
+### 06 · 지식 그래프 기반 B2B 기업 매칭
 
 **2025.06–2025.07 · 일루넥스 × PNU IBA 산학협력 프로젝트 · 팀원**
 
@@ -73,7 +107,7 @@ E-mail: sdg1225@pusan.ac.kr
 
 [프로젝트 상세](projects/illunex-b2b-matching.md) · [팀 최종 발표자료](projects/illunex-b2b-matching/team-final-presentation.pptx)
 
-### 04 · 17만 건 RMR 레시피 데이터베이스 구축
+### 07 · 17만 건 RMR 레시피 데이터베이스 구축
 
 **2025.05–2025.07 · 웨이브앤바이브 청년 일경험 프로젝트 · 팀원**
 
@@ -83,7 +117,7 @@ E-mail: sdg1225@pusan.ac.kr
 
 [프로젝트 상세](projects/rmr-recipe-db.md) · [전처리 정리](projects/rmr-recipe-db/preprocessing-notes.md)
 
-### 05 · 부산 노인복지시설 입지 분석
+### 08 · 부산 노인복지시설 입지 분석
 
 **2025년 1학기 · 데이터과학입문 Term Project · 개인 프로젝트**
 
@@ -93,7 +127,7 @@ E-mail: sdg1225@pusan.ac.kr
 
 [프로젝트 상세](projects/busan-elderly-facility.md) · [발표 포스터](projects/busan-elderly-facility/project-poster.pdf) · [입지 점수 데이터](projects/busan-elderly-facility/final-score.csv)
 
-### 06 · 금융소외계층을 위한 맞춤형 보험 추천
+### 09 · 금융소외계층을 위한 맞춤형 보험 추천
 
 **2025.02 · 부산대학교 핀테크 아이디어 경진대회 · 팀장 · 우수상**
 
